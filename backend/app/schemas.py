@@ -1,5 +1,6 @@
 from pydantic import BaseModel, EmailStr, ConfigDict,Field
 from enum import Enum
+from uuid import UUID
 
 
 #schema used when creating/registering a new user
@@ -29,6 +30,16 @@ class Token(BaseModel):
 # Student request for chat sent
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
+
+    # Assigned study ID, not the student's real identity
+    participant_id: str = Field(
+        default="P_TEST",
+        pattern=r"^(P_TEST|P\d{3})$",
+    )
+
+    # Reused throughout one conversation
+    session_id: UUID | None = None
+
 
 class ChatSource(BaseModel):
     """Reference retrieved from the local knowledge base."""
