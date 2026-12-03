@@ -182,3 +182,22 @@
     border-right-color: var(--border);
   }
 }
+
+/* Wellbeing chat page */
+
+.wellbeing-chat-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #edf2ef;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .wellbeing-chat-page {
+    padding: 0;
+  }
+}

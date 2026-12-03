@@ -1,8 +1,9 @@
+
 import ChatBox from "../components/ChatBox";
 
 function Chat() {
   return (
-    <main>
+    <main className="wellbeing-chat-page">
       <ChatBox />
     </main>
   );
